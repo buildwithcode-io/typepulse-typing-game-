@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypePulse | Typing Speed & Accuracy Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">Type<span>Pulse</span></div>
+      <div class="time-modes">
+        <button class="mode-btn active" data-time="15">15s</button>
+        <button class="mode-btn" data-time="30">30s</button>
+        <button class="mode-btn" data-time="60">60s</button>
+      </div>
+    </header>
+
+    <!-- Live Metrics Bar -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="label">Time</span>
+        <span id="timer" class="value highlight">15s</span>
+      </div>
+      <div class="stat">
+        <span class="label">WPM</span>
+        <span id="live-wpm" class="value">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Accuracy</span>
+        <span id="live-acc" class="value">100%</span>
+      </div>
+    </div>
+
+    <!-- Typing Text Area -->
+    <div id="typing-box" class="typing-box" tabindex="0">
+      <div id="focus-overlay" class="focus-overlay">Click here or start typing...</div>
+      <div id="quote-display" class="quote-display"></div>
+    </div>
+
+    <!-- Hidden input captures mobile & desktop keystrokes reliably -->
+    <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+    <div class="actions">
+      <button id="restart-btn" class="restart-btn" title="Restart Test (Tab)">↻ Restart Test</button>
+      <span class="shortcut-hint">Press <strong>Tab</strong> anytime to restart</span>
+    </div>
+
+    <!-- Results Card (Shown when timer hits 0) -->
+    <div id="results-card" class="results-card hidden">
+      <h2>Test Complete!</h2>
+      <div class="final-stats">
+        <div class="final-box">
+          <span class="final-label">Final WPM</span>
+          <span id="final-wpm" class="final-value">0</span>
+        </div>
+        <div class="final-box">
+          <span class="final-label">Accuracy</span>
+          <span id="final-acc" class="final-value">0%</span>
+        </div>
+        <div class="final-box">
+          <span class="final-label">Characters</span>
+          <span id="final-chars" class="final-value">0/0</span>
+        </div>
+      </div>
+      <button id="play-again-btn" class="primary-btn">Try Another Run</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

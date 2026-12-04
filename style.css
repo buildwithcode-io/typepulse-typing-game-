@@ -1,0 +1,283 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+}
+
+body {
+  background-color: #18181b;
+  color: #e4e4e7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app {
+  max-width: 850px;
+  width: 100%;
+}
+
+/* Header & Timer Modes */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #f4f4f5;
+}
+
+.logo span {
+  color: #087dea;
+}
+
+.time-modes {
+  background-color: #27272a;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover {
+  color: #f4f4f5;
+}
+
+.mode-btn.active {
+  background-color: #196cca;
+  color: #18181b;
+}
+
+/* Live Stats */
+.stats-bar {
+  display: flex;
+  gap: 36px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat .label {
+  font-size: 0.8rem;
+  color: #71717a;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.stat .value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.stat .value.highlight {
+  color: #ea2208;
+}
+
+/* Typing Area */
+.typing-box {
+  position: relative;
+  background-color: #18181b;
+  border: 2px solid #1b1b88;
+  border-radius: 12px;
+  padding: 28px;
+  min-height: 170px;
+  cursor: text;
+  transition: border-color 0.2s;
+}
+
+.typing-box:focus-within {
+  border-color: #eab308;
+}
+
+.focus-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.78);
+  backdrop-filter: blur(3px);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  color: #2d89f3;
+  z-index: 5;
+  transition: opacity 0.2s;
+}
+
+.focus-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quote-display {
+  font-size: 1.45rem;
+  line-height: 2.2rem;
+  color: #71717a;
+  user-select: none;
+  word-wrap: break-word;
+}
+
+/* Individual Character Styling */
+.char {
+  position: relative;
+  transition: color 0.08s;
+}
+
+.char.correct {
+  color: #f4f4f5;
+}
+
+.char.incorrect {
+  color: #a01c1c;
+  background-color: rgba(239, 68, 68, 0.15);
+  border-radius: 2px;
+}
+
+.char.current::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background-color: #ee28ee;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+#hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Actions */
+.actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.restart-btn {
+  background-color: #191977;
+  color: #d4d4d8;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.restart-btn:hover {
+  background-color: #3d3d9e;
+  color: #ffffff;
+}
+
+.shortcut-hint {
+  font-size: 0.82rem;
+  color: #71717a;
+}
+
+.shortcut-hint strong {
+  color: #a1a1aa;
+  background: #27272a;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Results Modal */
+.results-card {
+  margin-top: 28px;
+  background-color: #1e508a;
+  border: 1px solid #3f3f46;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.results-card.hidden {
+  display: none;
+}
+
+.results-card h2 {
+  color: #dddad2;
+  margin-bottom: 20px;
+}
+
+.final-stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.final-box {
+  background: #18181b;
+  padding: 16px 24px;
+  border-radius: 8px;
+  min-width: 130px;
+}
+
+.final-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #71717a;
+  margin-bottom: 6px;
+}
+
+.final-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.primary-btn {
+  background-color: #eab308;
+  color: #18181b;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background-color: #facc15;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
